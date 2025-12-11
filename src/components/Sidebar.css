@@ -1,0 +1,106 @@
+.sidebar {
+  width: 230px;
+  padding: 1.5rem 1.2rem;
+  box-sizing: border-box;
+  border-right: 1px solid #27272a; /* neutral zinc border in dark mode */
+  background: radial-gradient(circle at top, #020617 0, #020617 40%, #020617 100%);
+  display: flex;
+  flex-direction: column;
+  gap: 1.75rem;
+}
+
+.sidebar-logo {
+  font-size: 1.3rem;
+  font-weight: 650;
+  letter-spacing: 0.05em;
+  color: #e5e7eb;
+}
+
+.sidebar-logo-main {
+  background: linear-gradient(135deg, #60a5fa, #a855f7);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.sidebar-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem; /* roughly space-y-2 */
+}
+
+.sidebar-link {
+  position: relative;
+  padding: 0.75rem 0.9rem; /* py-3 近似 */
+  border-radius: 0.6rem; /* rounded-lg */
+  text-align: left;
+  text-decoration: none;
+  color: #6b7280; /* text-zinc-500 */
+  font-size: 0.95rem;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem; /* gap-3 */
+  transition: background 0.15s ease, color 0.15s ease, transform 0.1s ease;
+}
+
+.sidebar-link-icon {
+  width: 18px;
+  height: 18px;
+}
+
+.sidebar-link::before {
+  content: '';
+  position: absolute;
+  left: -0.75rem;
+  top: 0.4rem;
+  bottom: 0.4rem;
+  width: 3px; /* 更明显的指示条 */
+  border-radius: 999px;
+  background: transparent;
+}
+
+.sidebar-link:hover {
+  background-color: rgba(39, 39, 42, 0.35); /* 柔和 hover 背景 */
+  color: #e5e7eb; /* text-zinc-300~100 */
+  transform: translateX(1px);
+}
+
+.sidebar-link-active {
+  background: rgba(39, 39, 42, 0.5); /* bg-zinc-800/50 */
+  color: #f9fafb; /* 文字更亮 */
+}
+
+.sidebar-link-active::before {
+  background: #3b82f6; /* 3px 蓝色竖线，引导当前选中 */
+}
+
+.sidebar-link-active .sidebar-link-icon {
+  color: #3b82f6; /* 选中时图标变蓝 */
+}
+
+#root.theme-light .sidebar {
+  background: #f5f5f7;
+  border-right-color: #e5e7eb;
+}
+
+#root.theme-light .sidebar-logo {
+  color: #020617;
+}
+
+#root.theme-light .sidebar-link {
+  color: #4b5563;
+}
+
+#root.theme-light .sidebar-link:hover {
+  background-color: #e5e7eb;
+  color: #111827;
+}
+
+#root.theme-light .sidebar-link-active {
+  background: linear-gradient(135deg, rgba(59, 130, 246, 0.08), rgba(37, 99, 235, 0.12));
+  color: #111827;
+}
+
+#root.theme-light .sidebar-link-active::before {
+  background: linear-gradient(180deg, #2563eb, #1d4ed8);
+}

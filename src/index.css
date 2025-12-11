@@ -1,0 +1,41 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* 下面这几行是为了让 Electron 应用占满窗口，不出现双重滚动条 */
+html, body, #root {
+  height: 100%;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  overflow: hidden; /* 禁止 body 滚动，我们会在应用内部做滚动区域 */
+}
+
+body {
+  /* 设置基础字体 */
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+  /* 默认背景色（适配暗黑模式后续会在 Tailwind 类名里写） */
+  background-color: transparent; 
+}
+
+/* 自定义滚动条样式（仅影响 WebKit 内核：Electron / Chromium） */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+/* Dark mode thumb */
+#root.theme-dark ::-webkit-scrollbar-thumb {
+  background-color: #3f3f46; /* bg-zinc-700 */
+  border-radius: 999px;
+}
+
+/* Light mode thumb */
+#root.theme-light ::-webkit-scrollbar-thumb {
+  background-color: #d4d4d8; /* bg-zinc-300 */
+  border-radius: 999px;
+}
